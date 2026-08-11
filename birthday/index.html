@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A special birthday surprise for my amazing sister." />
+  <title>Happy Birthday, Sis! 🎂</title>
+
+  <style>
+    /* =========================
+       RESET & BASE
+    ========================== */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --pink: #ff4f9a;
+      --purple: #8b5cf6;
+      --blue: #38bdf8;
+      --yellow: #ffd166;
+      --white: #ffffff;
+      --glass: rgba(255, 255, 255, 0.12);
+      --border: rgba(255, 255, 255, 0.22);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: "Poppins", "Segoe UI", sans-serif;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 20% 20%, #ff4f9a55, transparent 30%),
+        radial-gradient(circle at 80% 30%, #8b5cf655, transparent 30%),
+        radial-gradient(circle at 50% 90%, #38bdf855, transparent 30%),
+        #080014;
+    }
+
+    /* =========================
+       BACKGROUND
+    ========================== */
+
+    .background {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      animation: moveOrb 12s infinite alternate ease-in-out;
+    }
+
+    .orb:nth-child(1) {
+      background: #ff2f92;
+      top: -100px;
+      left: -100px;
+    }
+
+    .orb:nth-child(2) {
+      background: #7138ff;
+      right: -100px;
+      top: 30%;
+      animation-delay: 2s;
+    }
+
+    .orb:nth-child(3) {
+      background: #00c6ff;
+      bottom: -150px;
+      left: 30%;
+      animation-delay: 4s;
+    }
+
+    @keyframes moveOrb {
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+      to {
+        transform: translate(100px, -60px) scale(1.25);
+      }
+    }
+
+    /* =========================
+       FLOATING BALLOONS
+    ========================== */
+
+    .balloons {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 55px;
+      height: 70px;
+      border-radius: 50% 50% 45% 45%;
+      animation: floatUp linear infinite;
+      opacity: 0.8;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      width: 1px;
+      height: 100px;
+      background: rgba(255, 255, 255, 0.4);
+      left: 50%;
+      top: 68px;
+    }
+
+    .balloon:nth-child(1) {
+      left: 8%;
+      background: #ff4f9a;
+      animation-duration: 12s;
+    }
+
+    .balloon:nth-child(2) {
+      left: 25%;
+      background: #ffd166;
+      animation-duration: 16s;
+      animation-delay: 2s;
+    }
+
+    .balloon:nth-child(3) {
+      left: 48%;
+      background: #38bdf8;
+      animation-duration: 14s;
+      animation-delay: 5s;
+    }
+
+    .balloon:nth-child(4) {
+      left: 70%;
+      background: #a78bfa;
+      animation-duration: 18s;
+      animation-delay: 1s;
+    }
+
+    .balloon:nth-child(5) {
+      left: 90%;
+      background: #fb7185;
+      animation-duration: 13s;
+      animation-delay: 4s;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(-5deg);
+      }
+
+      50% {
+        transform: translateY(-50vh) rotate(8deg);
+      }
+
+      100% {
+        transform: translateY(-120vh) rotate(-8deg);
+      }
+    }
+
+    /* =========================
+       MAIN
+    ========================== */
+
+    main {
+      width: min(1100px, 92%);
+      margin: auto;
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 0;
+    }
+
+    /* =========================
+       HERO
+    ========================== */
+
+    .hero {
+      text-align: center;
+      flex-direction: column;
+    }
+
+    .small-title {
+      color: #ffd6eb;
+      font-size: 0.9rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 9vw, 7.5rem);
+      line-height: 0.95;
+      font-weight: 800;
+      background: linear-gradient(
+        90deg,
+        #fff,
+        #ff8dc4,
+        #bda4ff,
+        #fff
+      );
+      background-size: 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation:
+        gradientMove 5s infinite linear,
+        fadeUp 1s ease forwards;
+    }
+
+    .hero-subtitle {
+      max-width: 650px;
+      margin: 30px auto;
+      color: #eadff5;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      animation: fadeUp 1.2s ease forwards;
+    }
+
+    @keyframes gradientMove {
+      0% {
+        background-position: 0%;
+      }
+
+      100% {
+        background-position: 300%;
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scroll-btn {
+      margin-top: 20px;
+      padding: 14px 25px;
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      color: white;
+      background: var(--glass);
+      backdrop-filter: blur(15px);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .scroll-btn:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* =========================
+       CARD
+    ========================== */
+
+    .card {
+      width: min(850px, 100%);
+      padding: 55px;
+      border: 1px solid var(--border);
+      border-radius: 35px;
+      background: var(--glass);
+      backdrop-filter: blur(25px);
+      box-shadow:
+        0 30px 100px rgba(0, 0, 0, 0.35),
+        inset 0 1px rgba(255, 255, 255, 0.2);
+      text-align: center;
+    }
+
+    .card-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    .card h2 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      margin-bottom: 20px;
+    }
+
+    .card p {
+      color: #e9def4;
+      font-size: 1.05rem;
+      line-height: 1.9;
+    }
+
+    .highlight {
+      color: #ff9dcc;
+      font-weight: 700;
+    }
+
+    /* =========================
+       MEMORIES
+    ========================== */
+
+    .memory-section {
+      flex-direction: column;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+    }
+
+    .section-title p {
+      margin-top: 10px;
+      color: #cfc2dc;
+    }
+
+    .memory-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .memory {
+      min-height: 300px;
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(15px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      transition: 0.4s;
+      position: relative;
+    }
+
+    .memory::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.8)
+      );
+    }
+
+    .memory:hover {
+      transform: translateY(-12px) rotate(1deg);
+      border-color: #ff80b9;
+    }
+
+    .memory-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .memory:nth-child(1) {
+      background:
+        linear-gradient(#0000, #0009),
+        linear-gradient(135deg, #ff4f9a, #7c3aed);
+    }
+
+    .memory:nth-child(2) {
+      background:
+        linear-gradient(#0000, #0009),
+        linear-gradient(135deg, #38bdf8, #6366f1);
+    }
+
+    .memory:nth-child(3) {
+      background:
+        linear-gradient(#0000, #0009),
+        linear-gradient(135deg, #fb7185, #f59e0b);
+    }
+
+    .memory span {
+      font-size: 3rem;
+    }
+
+    .memory h3 {
+      margin-top: 10px;
+      font-size: 1.4rem;
+    }
+
+    .memory p {
+      color: #ddd;
+      margin-top: 5px;
+    }
+
+    /* =========================
+       CAKE
+    ========================== */
+
+    .cake-section {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .cake {
+      position: relative;
+      width: 230px;
+      height: 150px;
+      margin: 50px auto;
+    }
+
+    .cake-base {
+      position: absolute;
+      bottom: 0;
+      width: 230px;
+      height: 100px;
+      border-radius: 15px 15px 25px 25px;
+      background: linear-gradient(#ff9dcc, #ff4f9a);
+      box-shadow: 0 20px 50px #ff4f9a55;
+    }
+
+    .cake-top {
+      position: absolute;
+      top: 25px;
+      width: 230px;
+      height: 45px;
+      border-radius: 50%;
+      background: #ffe4f1;
+    }
+
+    .candle {
+      position: absolute;
+      width: 12px;
+      height: 55px;
+      background: #ffd166;
+      top: -25px;
+      left: 109px;
+      border-radius: 5px;
+    }
+
+    .flame {
+      position: absolute;
+      width: 18px;
+      height: 25px;
+      background: #ffb703;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      top: -45px;
+      left: -3px;
+      box-shadow: 0 0 25px #ffb703;
+      animation: flame 0.8s infinite alternate;
+    }
+
+    @keyframes flame {
+      to {
+        transform: rotate(-45deg) scale(1.15);
+      }
+    }
+
+    /* =========================
+       BUTTON
+    ========================== */
+
+    .wish-btn {
+      border: none;
+      padding: 17px 35px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff4f9a, #8b5cf6);
+      box-shadow: 0 15px 35px #ff4f9a44;
+      transition: 0.3s;
+    }
+
+    .wish-btn:hover {
+      transform: scale(1.07);
+      box-shadow: 0 20px 50px #8b5cf655;
+    }
+
+    /* =========================
+       FINAL MESSAGE
+    ========================== */
+
+    .final {
+      text-align: center;
+      flex-direction: column;
+    }
+
+    .final h2 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      margin-bottom: 20px;
+    }
+
+    .final p {
+      max-width: 650px;
+      color: #d8cbe5;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+
+    .signature {
+      margin-top: 35px;
+      color: #ff9dcc;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    /* =========================
+       CONFETTI
+    ========================== */
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 15px;
+      top: -20px;
+      z-index: 999;
+      pointer-events: none;
+      animation: confettiFall 3s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform:
+          translateY(110vh)
+          rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================== */
+
+    @media (max-width: 700px) {
+      .card {
+        padding: 35px 22px;
+      }
+
+      .memory-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .memory {
+        min-height: 250px;
+      }
+
+      .balloon {
+        width: 40px;
+        height: 55px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background -->
+  <div class="background">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+
+  <!-- Floating Balloons -->
+  <div class="balloons">
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+    <div class="balloon"></div>
+  </div>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="small-title">A special day for someone special</div>
+
+      <!-- CHANGE YOUR SISTER'S NAME HERE -->
+      <h1>Happy Birthday,<br />Dii! 💖</h1>
+
+      <p class="hero-subtitle">
+        May i argue with you but you are always be my special one.
+        And i know mai tere ko call krke itna nhi bol skti isiliye ye....!!
+        because <strong>tu</strong> bhot imp hai mere liye
+      </p>
+
+      <button
+        class="scroll-btn"
+        onclick="document.querySelector('#message').scrollIntoView()"
+      >
+        There's a surprise ↓
+      </button>
+    </section>
+
+    <!-- MESSAGE -->
+    <section id="message">
+      <div class="card">
+
+        <div class="card-icon">💝</div>
+
+        <h2>To My Amazing Sister</h2>
+
+        <p>
+          Having you as my sister is one of those gifts
+          I can never properly put into words.
+          You are my support system.
+          <br /><br />
+
+          I hope this year brings you
+          <span class="highlight">endless happiness</span>,
+          beautiful memories, exciting adventures,
+          and everything your heart wishes for.
+          <br /><br />
+
+        Happy Birthday to the most special person in my life — my sister, my safe place, and my forever person. ❤️🥹
+
+I don’t always say what I feel, but today I want you to know how much you mean to me. You have been there through my happiest moments and my hardest days. Your presence in my life is something I can never replace. 🫂❤️
+
+Sometimes we fight, sometimes we annoy each other, and sometimes we don’t even talk properly… but no matter what happens, you will always have a very special place in my heart. 🥺💗
+
+I pray that life gives you everything you deserve — happiness that never fades, success that makes you proud, and people who love and value you the way you deserve. ✨🌸
+
+Thank you for being my sister. I honestly don’t know what my life would be without you. ❤️
+
+Happy Birthday, Didi! 🎂👑
+No matter how old we grow, you’ll always be one of the biggest pieces of my heart. 🫶🏻🥹
+Love you more than words can ever explain. ❤️🫂.
+          ❤️
+        </p>
+
+      </div>
+    </section>
+
+    <!-- MEMORIES -->
+     <!-- MEMORY SECTION -->
+<section class="memory-section">
+
+    <div class="section-title">
+        <h2>Our Beautiful Memories ✨</h2>
+        <p>Some special moments that will stay forever in my heart.</p>
+    </div>
+
+    <div class="memory-grid">
+
+        <!-- Photo 1 -->
+        <div class="memory-card">
+            <img src="c:\Users\LENOVO\Downloads\pic1.jpeg" alt="Memory 1">
+            <div class="overlay">
+                <h3>Crazy Moments ❤️</h3>
+                <p>The laughs that never get old.</p>
+            </div>
+        </div>
+
+        <!-- Photo 2 -->
+        <div class="memory-card">
+            <img src="c:\Users\LENOVO\Downloads\JO DI SIS.jpeg" alt="Memory 2">
+            <div class="overlay">
+                <h3>Beautiful Memories 🌸</h3>
+                <p>The moments I'll always keep close.</p>
+            </div>
+        </div>
+
+        <!-- Photo 3 -->
+        <div class="memory-card">
+            <img src=" c:\Users\LENOVO\Downloads\pic 2.jpeg" alt="Memory 3">
+            <div class="overlay">
+                <h3>Always There 🫶</h3>
+                <p>Through every high and every low.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+.memory-section{
+    padding:80px 5%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.section-title h2{
+    font-size:3rem;
+    color:#fff;
+}
+
+.section-title p{
+    color:#ddd;
+    margin-top:10px;
+}
+
+.memory-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.memory-card{
+    position:relative;
+    height:450px;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.35);
+    transition:0.4s ease;
+}
+
+.memory-card:hover{
+    transform:translateY(-10px);
+}
+
+.memory-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.overlay{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding:25px;
+    background:linear-gradient(
+        to top,
+        rgba(0,0,0,0.9),
+        rgba(0,0,0,0.15)
+    );
+}
+
+.overlay h3{
+    color:white;
+    font-size:1.4rem;
+    margin-bottom:8px;
+}
+
+.overlay p{
+    color:#f1f1f1;
+}
+
+@media(max-width:768px){
+    .memory-grid{
+        grid-template-columns:1fr;
+    }
+
+    .memory-card{
+        height:400px;
+    }
+
+    .section-title h2{
+        font-size:2rem;
+    }
+}
+</style>
+
+    <!-- CAKE -->
+    <section class="cake-section">
+
+      <div class="section-title">
+        <h2>Make A Wish 🎂</h2>
+        <p>Close your eyes. Make a wish. Then press the button.</p>
+      </div>
+
+      <div class="cake">
+        <div class="cake-top"></div>
+
+        <div class="cake-base"></div>
+
+        <div class="candle">
+          <div class="flame"></div>
+        </div>
+      </div>
+
+      <button class="wish-btn" onclick="celebrate()">
+        ✨ Make A Wish ✨
+      </button>
+
+    </section>
+
+    <!-- FINAL -->
+    <section class="final">
+
+      <div class="small-title">One last thing...</div>
+
+      <h2>Keep Shining. ✨</h2>
+
+      <p>
+        i don't always say what i feel.
+        <br /><br />
+        Here's to another beautiful chapter.
+        <br />
+        <strong>Happy Birthday, Sis! 🎂💖</strong>
+      </p>
+
+      <div class="signature">
+           LOVE YOU DII❤️
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================
+       CONFETTI
+    ========================== */
+
+    function createConfetti() {
+      const colors = [
+        "#ff4f9a",
+        "#8b5cf6",
+        "#38bdf8",
+        "#ffd166",
+        "#ffffff",
+        "#fb7185"
+      ];
+
+      for (let i = 0; i < 180; i++) {
+        const confetti = document.createElement("div");
+
+        confetti.classList.add("confetti");
+
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background =
+          colors[Math.floor(Math.random() * colors.length)];
+
+        confetti.style.width =
+          Math.random() * 8 + 5 + "px";
+
+        confetti.style.height =
+          Math.random() * 12 + 6 + "px";
+
+        confetti.style.animationDuration =
+          Math.random() * 2 + 2 + "s";
+
+        confetti.style.animationDelay =
+          Math.random() * 0.8 + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+          confetti.remove();
+        }, 4000);
+      }
+    }
+
+    /* =========================
+       BIRTHDAY CELEBRATION
+    ========================== */
+
+    function celebrate() {
+      createConfetti();
+
+      const button = document.querySelector(".wish-btn");
+
+      button.innerHTML = "🎉 Wish Sent To The Universe! 🎉";
+
+      button.style.background =
+        "linear-gradient(135deg, #ffd166, #ff4f9a)";
+
+      setTimeout(() => {
+        button.innerHTML = "✨ Make Another Wish ✨";
+      }, 4000);
+    }
+
+    /* =========================
+       EXTRA RANDOM CONFETTI
+    ========================== */
+
+    setTimeout(() => {
+      createConfetti();
+    }, 1200);
+  </script>
+
+</body>
+</html>
+```
